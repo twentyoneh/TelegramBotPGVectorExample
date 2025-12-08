@@ -20,12 +20,7 @@ public class WebHookController {
 
     @PostMapping("/webhook")
     public ResponseEntity<Void> onUpdate(@RequestBody UpdateDto body) {
-        if (body.getMessage().getText() != null) {
-            System.out.println("chatId = " + body.getMessage().getChat().getId());
-            System.out.println("text   = " + body.getMessage().getText());
-        }
-        System.out.println("onUpdate " + body);
-//        handler.handle(body);
+        handler.handle(body); //TODO: доделать эхо
         return ResponseEntity.ok().build();
     }
 

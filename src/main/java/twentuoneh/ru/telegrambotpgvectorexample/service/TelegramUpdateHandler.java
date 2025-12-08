@@ -4,6 +4,7 @@ import lombok.NoArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.telegram.telegrambots.meta.api.objects.Update;
+import twentuoneh.ru.telegrambotpgvectorexample.dto.UpdateDto;
 
 @Service
 public class TelegramUpdateHandler {
@@ -22,8 +23,11 @@ public class TelegramUpdateHandler {
         this.telegramSender = telegramSender;
     }
 
-    public void handle(String update) {
-
+    public void handle(UpdateDto update) {
+        var chatId = update.getMessage().getChat().getId();
+        var text = update.getMessage().getText();
+        var response = telegramSender.sendMessage(chatId, text);
+//        response
 
 //        if (update.getMessage() == null || update.getMessage().getText() == null) {
 //            return;
