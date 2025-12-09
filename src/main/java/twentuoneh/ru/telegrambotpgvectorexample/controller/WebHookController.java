@@ -1,5 +1,7 @@
 package twentuoneh.ru.telegrambotpgvectorexample.controller;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -13,15 +15,16 @@ import twentuoneh.ru.telegrambotpgvectorexample.service.TelegramUpdateHandler;
 @RequestMapping("/telegram")
 public class WebHookController {
     private final TelegramUpdateHandler handler;
+    private static final Logger log = LoggerFactory.getLogger(WebHookController.class);
 
     public WebHookController(TelegramUpdateHandler handler) {
         this.handler = handler;
     }
 
     @PostMapping("/webhook")
-    public ResponseEntity<Void> onUpdate(@RequestBody UpdateDto body) {
-        handler.handle(body); //TODO: доделать эхо
-        return ResponseEntity.ok().build();
+    public ResponseEntity<?> onUpdate(@RequestBody UpdateDto body) {
+        log.info("Данные для обработки chatId: {}, text: {}", body.getMessage().getChat().getId(), body.getMessage().getText());
+        return handler.handle(body);
     }
 
 

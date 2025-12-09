@@ -1,9 +1,9 @@
 package twentuoneh.ru.telegrambotpgvectorexample.service;
 
-import lombok.NoArgsConstructor;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import org.telegram.telegrambots.meta.api.objects.Update;
 import twentuoneh.ru.telegrambotpgvectorexample.dto.UpdateDto;
 
 @Service
@@ -12,6 +12,7 @@ public class TelegramUpdateHandler {
     private final VectorSearchService vectorSearchService;
     private final LlmService llmService;
     private final TelegramSender telegramSender;
+    private static final Logger log = LoggerFactory.getLogger(TelegramUpdateHandler.class);
 
     public TelegramUpdateHandler(EmbeddingService embeddingService,
                                  VectorSearchService vectorSearchService,
@@ -23,10 +24,14 @@ public class TelegramUpdateHandler {
         this.telegramSender = telegramSender;
     }
 
-    public void handle(UpdateDto update) {
+    public ResponseEntity<?> handle(UpdateDto update) {
+
         var chatId = update.getMessage().getChat().getId();
         var text = update.getMessage().getText();
+        //--- Отправка сообщения реализована
         var response = telegramSender.sendMessage(chatId, text);
+        log.info("Ответ от Telegram API: {}", response);
+        return ResponseEntity.ok(response);
 //        response
 
 //        if (update.getMessage() == null || update.getMessage().getText() == null) {
