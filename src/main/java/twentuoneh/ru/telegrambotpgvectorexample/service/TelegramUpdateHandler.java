@@ -28,20 +28,15 @@ public class TelegramUpdateHandler {
 
         var chatId = update.getMessage().getChat().getId();
         var text = update.getMessage().getText();
+        if(text == null){
+            telegramSender.sendMessage(chatId, "Пожалуйста, отправьте текстовое сообщение.");
+            log.warn("Получено сообщение с пустым текстом или chatId");
+            return ResponseEntity.badRequest().body("Пустой текст или chatId");
+        }
         //--- Отправка сообщения реализована
         var response = telegramSender.sendMessage(chatId, text);
         log.info("Ответ от Telegram API: {}", response);
         return ResponseEntity.ok(response);
-//        response
-
-//        if (update.getMessage() == null || update.getMessage().getText() == null) {
-//            return;
-//        }
-//
-//        String text = update.getMessage().getText();
-//        Long chatId = update.getMessage().getChatId();
-//
-//        telegramSender.sendMessage(chatId, text);
 
 //        double[] queryEmbedding = embeddingService.embed(text);
 //        var contextItems = vectorSearchService.search(queryEmbedding, 5);
